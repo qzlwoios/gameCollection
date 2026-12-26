@@ -778,22 +778,27 @@
   }
 
   .card {
-    width: 44px;
-    height: 112px;
+    width: 45px;
+    height: 114px;
     border-radius: 5px;
     background: linear-gradient(180deg, #FDF9F0 0%, #F3EAD6 100%);
     border: 1.2px solid var(--card-border);
     border-bottom: 3.5px solid var(--card-edge);
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 4px 2px 4px;
+    display: block;
+    padding: 0;
     cursor: pointer;
     position: relative;
     transition: transform 0.14s cubic-bezier(0.2, 0.85, 0.25, 1), box-shadow 0.14s, border-color 0.14s;
     flex-shrink: 0;
+  }
+
+  .card svg.card-face-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 4px;
+    pointer-events: none;
   }
 
   .card:hover {
@@ -1284,6 +1289,136 @@
   for (let r = 1; r <= 9; r++) regCard('B' + r, 'B', r, CN_NUM[r] + '饼', CN_NUM[r], false, 'ink-suit');
 
   const BASE_HU = { pong: 2, concealed3: 4, kong: 8, concealed4: 12, opening: 16 };
+
+  /* =========================================================
+   * 1B. TRADITIONAL WOODBLOCK SVG CARD FACE GENERATOR (Cached)
+   * ========================================================= */
+  const SVG_COLORS = { red: '#B8291E', jade: '#1C665A', ink: '#1C1F22', paper: '#FAF4E6' };
+  const SVG_CACHE = {};
+
+  function svgPipPositions(n) {
+    switch (n) {
+      case 1: return [[50, 122]];
+      case 2: return [[50, 92], [50, 152]];
+      case 3: return [[50, 82], [50, 122], [50, 162]];
+      case 4: return [[34, 92], [66, 92], [34, 152], [66, 152]];
+      case 5: return [[34, 86], [66, 86], [50, 122], [34, 158], [66, 158]];
+      case 6: return [[34, 84], [66, 84], [34, 122], [66, 122], [34, 160], [66, 160]];
+      case 7: return [[34, 78], [66, 78], [50, 102], [34, 128], [66, 128], [34, 164], [66, 164]];
+      case 8: return [[34, 76], [66, 76], [34, 107], [66, 107], [34, 138], [66, 138], [34, 169], [66, 169]];
+      case 9: return [[29, 80], [50, 80], [71, 80], [29, 122], [50, 122], [71, 122], [29, 164], [50, 164], [71, 164]];
+      default: return [];
+    }
+  }
+
+  function svgCoin(cx, cy, r, stroke, fillRing) {
+    const h = r * 0.44;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fillRing}" stroke="${stroke}" stroke-width="${Math.max(1.5, r * 0.14)}"/>` +
+           `<circle cx="${cx}" cy="${cy}" r="${r * 0.72}" fill="none" stroke="${stroke}" stroke-width="0.9" opacity="0.65"/>` +
+           `<rect x="${cx - h}" y="${cy - h}" width="${h * 2}" height="${h * 2}" rx="1" fill="${SVG_COLORS.paper}" stroke="${stroke}" stroke-width="1.2"/>`;
+  }
+
+  function svgBamboo(cx, cy, len, stroke, accent) {
+    const y1 = cy - len / 2, y2 = cy + len / 2;
+    return `<line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="${stroke}" stroke-width="4.4" stroke-linecap="round"/>` +
+           `<line x1="${cx}" y1="${y1 + 2}" x2="${cx}" y2="${y2 - 2}" stroke="${accent}" stroke-width="1.1" opacity="0.5"/>` +
+           `<line x1="${cx - 4.4}" y1="${cy}" x2="${cx + 4.4}" y2="${cy}" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>`;
+  }
+
+  function getCardFaceSVG(code) {
+    if (SVG_CACHE[code]) return SVG_CACHE[code];
+    const ct = CARD_MAP[code];
+    const isRed = ct.suit === 'W' || code === 'LH' || code === 'LQ' || code === 'T9';
+    const isJade = ct.suit === 'T' && code !== 'T9';
+    const isWen = code === 'B1' || code === 'B2' || code === 'B3';
+    const mainColor = isRed ? SVG_COLORS.red : (isJade ? SVG_COLORS.jade : SVG_COLORS.ink);
+    const frameColor = ct.isLaoJiang ? SVG_COLORS.red : '#9F9071';
+    const topMark = ct.suit === 'L' ? ct.shortMark : CN_NUM[ct.rank];
+    const folk = FOLK_NAMES[code] || '';
+    let art = '';
+
+    if (code === 'LH') {
+      let petals = '';
+      for (let a = 0; a < 360; a += 45) {
+        petals += `<ellipse cx="50" cy="105" rx="6.5" ry="15" fill="rgba(184,41,30,0.16)" stroke="${SVG_COLORS.red}" stroke-width="1.6" transform="rotate(${a} 50 124)"/>`;
+      }
+      art = `<path d="M50 64 L80 124 L50 184 L20 124 Z" fill="rgba(184,41,30,0.06)" stroke="${SVG_COLORS.red}" stroke-width="1.8"/>` +
+            `<path d="M50 72 L73 124 L50 176 L27 124 Z" fill="none" stroke="${SVG_COLORS.red}" stroke-width="0.9" stroke-dasharray="3 2"/>` +
+            petals +
+            `<circle cx="50" cy="124" r="10.5" fill="${SVG_COLORS.red}"/><circle cx="50" cy="124" r="4.8" fill="#FBEAC1"/>` +
+            `<text x="50" y="198" text-anchor="middle" font-family="Songti SC, serif" font-size="11.5" font-weight="700" fill="${SVG_COLORS.red}">红 花</text>`;
+    } else if (code === 'LB') {
+      let petals = '';
+      for (let a = 0; a < 360; a += 30) {
+        petals += `<ellipse cx="50" cy="106" rx="3.8" ry="14" fill="#FAF4E6" stroke="${SVG_COLORS.ink}" stroke-width="1.4" transform="rotate(${a} 50 124)"/>`;
+      }
+      art = `<rect x="20" y="68" width="60" height="112" rx="30" fill="none" stroke="${SVG_COLORS.ink}" stroke-width="1.8"/>` +
+            `<rect x="25" y="73" width="50" height="102" rx="25" fill="none" stroke="${SVG_COLORS.ink}" stroke-width="0.8" stroke-dasharray="2.5 2"/>` +
+            petals +
+            `<circle cx="50" cy="124" r="9.5" fill="none" stroke="${SVG_COLORS.ink}" stroke-width="2"/><circle cx="50" cy="124" r="4" fill="${SVG_COLORS.ink}"/>` +
+            `<text x="50" y="198" text-anchor="middle" font-family="Songti SC, serif" font-size="11.5" font-weight="700" fill="${SVG_COLORS.ink}">白 花</text>`;
+    } else if (code === 'LQ') {
+      art = `<rect x="22" y="74" width="56" height="98" rx="6" fill="rgba(184,41,30,0.08)" stroke="${SVG_COLORS.red}" stroke-width="2.4"/>` +
+            `<rect x="27" y="79" width="46" height="88" rx="4" fill="none" stroke="${SVG_COLORS.red}" stroke-width="1"/>` +
+            `<path d="M36 96 Q50 86 64 96 M36 150 Q50 160 64 150" fill="none" stroke="${SVG_COLORS.red}" stroke-width="1.4"/>` +
+            `<text x="50" y="137" text-anchor="middle" font-family="Songti SC, serif" font-size="44" font-weight="900" fill="${SVG_COLORS.red}">千</text>` +
+            `<text x="50" y="198" text-anchor="middle" font-family="Songti SC, serif" font-size="11.5" font-weight="700" fill="${SVG_COLORS.red}">千 字</text>`;
+    } else if (ct.suit === 'W') {
+      const n = ct.rank;
+      let dots = '';
+      if (n <= 5) {
+        for (let i = 0; i < n; i++) dots += `<circle cx="${50 + (i - (n - 1) / 2) * 12.5}" cy="84" r="4.2" fill="${SVG_COLORS.red}"/>`;
+      } else {
+        const top = Math.ceil(n / 2), bot = Math.floor(n / 2);
+        for (let i = 0; i < top; i++) dots += `<circle cx="${50 + (i - (top - 1) / 2) * 12.5}" cy="78" r="3.8" fill="${SVG_COLORS.red}"/>`;
+        for (let i = 0; i < bot; i++) dots += `<circle cx="${50 + (i - (bot - 1) / 2) * 12.5}" cy="91" r="3.8" fill="${SVG_COLORS.red}"/>`;
+      }
+      art = `<path d="M22 68 H78 M22 101 H78" stroke="${SVG_COLORS.red}" stroke-width="1" opacity="0.45"/>` +
+            dots +
+            `<rect x="24" y="110" width="52" height="62" rx="6" fill="rgba(184,41,30,0.06)" stroke="${SVG_COLORS.red}" stroke-width="1.8"/>` +
+            `<text x="50" y="156" text-anchor="middle" font-family="Songti SC, serif" font-size="40" font-weight="900" fill="${SVG_COLORS.red}">萬</text>` +
+            `<text x="50" y="197" text-anchor="middle" font-family="Songti SC, serif" font-size="11" font-weight="700" fill="${SVG_COLORS.red}">万 · ${n}</text>`;
+    } else if (ct.suit === 'T') {
+      if (ct.rank === 1) {
+        art = `<line x1="50" y1="74" x2="50" y2="178" stroke="${SVG_COLORS.jade}" stroke-width="4.5" stroke-linecap="round"/>` +
+              `<path d="M50 112 Q66 106 72 96 M50 144 Q32 136 26 126" fill="none" stroke="${SVG_COLORS.jade}" stroke-width="2.2" stroke-linecap="round"/>` +
+              `<ellipse cx="47" cy="108" rx="11" ry="7.5" fill="${SVG_COLORS.jade}" transform="rotate(-12 47 108)"/>` +
+              `<circle cx="57" cy="101" r="5" fill="${SVG_COLORS.jade}"/><polygon points="62,100 68,102 62,104" fill="${SVG_COLORS.red}"/>` +
+              `<circle cx="58.5" cy="100" r="1" fill="#FAF4E6"/><path d="M36 111 L26 116 L32 106 Z" fill="${SVG_COLORS.jade}"/>` +
+              `<text x="50" y="197" text-anchor="middle" font-family="Songti SC, serif" font-size="11" font-weight="700" fill="${SVG_COLORS.jade}">条 · 1</text>`;
+      } else if (ct.rank === 9) {
+        let nodes = '';
+        svgPipPositions(9).forEach(([x, y]) => { nodes += svgBamboo(x, y, 28, SVG_COLORS.red, '#FFE4B5'); });
+        art = `<rect x="19" y="64" width="62" height="118" rx="6" fill="rgba(184,41,30,0.05)" stroke="${SVG_COLORS.red}" stroke-width="1.3" stroke-dasharray="3 2"/>` +
+              nodes +
+              `<text x="50" y="198" text-anchor="middle" font-family="Songti SC, serif" font-size="11" font-weight="700" fill="${SVG_COLORS.red}">老将九条</text>`;
+      } else {
+        let stalks = '';
+        const len = ct.rank <= 3 ? 38 : ct.rank <= 6 ? 32 : 27;
+        svgPipPositions(ct.rank).forEach(([x, y]) => { stalks += svgBamboo(x, y, len, SVG_COLORS.jade, '#D9F2EC'); });
+        art = stalks + `<text x="50" y="197" text-anchor="middle" font-family="Songti SC, serif" font-size="11" font-weight="700" fill="${SVG_COLORS.jade}">条 · ${ct.rank}</text>`;
+      }
+    } else if (ct.suit === 'B') {
+      const stroke = isWen ? SVG_COLORS.jade : SVG_COLORS.ink;
+      const ringFill = isWen ? 'rgba(28,102,90,0.14)' : 'rgba(28,31,34,0.08)';
+      const r = ct.rank === 1 ? 23 : ct.rank <= 3 ? 16 : ct.rank <= 5 ? 13 : 11;
+      let coins = '';
+      svgPipPositions(ct.rank).forEach(([x, y]) => { coins += svgCoin(x, y, r, stroke, ringFill); });
+      art = coins + `<text x="50" y="197" text-anchor="middle" font-family="Songti SC, serif" font-size="11" font-weight="700" fill="${stroke}">${isWen ? '文钱 · ' : '饼 · '}${ct.rank}</text>`;
+    }
+
+    const svg = `<svg class="card-face-svg" viewBox="0 0 100 250" xmlns="http://www.w3.org/2000/svg">` +
+      `<rect x="4" y="4" width="92" height="242" rx="4" fill="none" stroke="${frameColor}" stroke-width="${ct.isLaoJiang ? 2 : 1.4}"/>` +
+      `<rect x="8" y="8" width="84" height="234" rx="2.5" fill="none" stroke="${frameColor}" stroke-width="0.7" opacity="0.65"/>` +
+      `<text x="50" y="44" text-anchor="middle" font-family="Songti SC, STSong, serif" font-size="32" font-weight="900" fill="${mainColor}">${topMark}</text>` +
+      `<line x1="16" y1="54" x2="84" y2="54" stroke="${frameColor}" stroke-width="1" opacity="0.6"/>` +
+      art +
+      `<line x1="16" y1="208" x2="84" y2="208" stroke="${frameColor}" stroke-width="1" opacity="0.6"/>` +
+      `<text x="50" y="231" text-anchor="middle" font-family="Songti SC, STSong, serif" font-size="14.5" font-weight="700" fill="#4A4136" letter-spacing="1">${folk}</text>` +
+      `</svg>`;
+    SVG_CACHE[code] = svg;
+    return svg;
+  }
 
   /* =========================================================
    * 2. WEB AUDIO SYNTHESIZED SOUND EFFECTS (Zero external files)
@@ -2393,7 +2528,8 @@
       div.className = 'discard-tile' +
         (ct.colorClass === 'red-suit' ? ' is-red' : '') +
         (i === state.discards.length - 1 ? ' latest' : '');
-      div.innerHTML = `<span class="dt-top">${ct.shortMark}</span><span class="dt-mid">${ct.label}</span><span class="dt-who">${PLAYER_NAMES[d.who].slice(0, 2)}</span>`;
+      const dtSub = ct.suit === 'L' ? '老将' : (ct.suit === 'W' ? '萬' : ct.suit === 'T' ? '条' : '饼');
+      div.innerHTML = `<span class="dt-top">${ct.suit === 'L' ? ct.label : ct.shortMark}</span><span class="dt-mid" style="writing-mode:horizontal-tb;font-size:13px">${dtSub}</span><span class="dt-who">${PLAYER_NAMES[d.who].slice(0, 2)}</span>`;
       pool.appendChild(div);
     });
     pool.scrollTop = pool.scrollHeight;
@@ -2455,11 +2591,7 @@
       div.innerHTML = `
         ${isJiang ? '<span class="card-badge-jiang">将</span>' : ''}
         ${isWen ? '<span class="card-badge-wen">文</span>' : ''}
-        <span class="card-top-mark">${ct.shortMark}</span>
-        <div class="card-suit-icon">
-          <span class="card-vertical-name">${ct.label}</span>
-        </div>
-        <span class="card-folk">${FOLK_NAMES[code]}</span>
+        ${getCardFaceSVG(code)}
       `;
 
       div.addEventListener('click', () => {
