@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>南通长牌 · 双将笃子胡（单机人机版）</title>
 <style>
   :root {
@@ -1170,83 +1172,135 @@
   /* Responsive: Mobile Landscape (iPhone / Android 横屏专项适配) */
   @media (max-height: 540px) and (orientation: landscape), (max-width: 960px) and (max-height: 540px) {
     #app {
-      padding: max(4px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      padding: max(3px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(3px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
       background-size: cover;
     }
     .topbar {
       flex-wrap: nowrap;
       align-items: center;
-      gap: 6px;
-      padding: 0 2px 3px;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 0 2px 2px;
       min-height: 0;
     }
     .hud-left-cluster {
       flex-wrap: nowrap;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
-    .brand-plaque { padding: 2px 7px; gap: 5px; border-radius: 7px; }
-    .brand-title { font-size: 12px; letter-spacing: 0.02em; }
+    .brand-plaque { padding: 2px 6px; gap: 4px; border-radius: 6px; }
+    .brand-title { display: none; }
     .round-pill { font-size: 10px; padding: 1px 5px; }
-    .jiang-banner { padding: 2px 7px; gap: 5px; border-radius: 7px; }
-    .jiang-label { font-size: 10px; }
-    .jiang-card-pill { font-size: 10.5px; padding: 1px 5px; }
-    .jiang-type-badge, .wall-pill { font-size: 10px; padding: 1px 5px; }
+    .jiang-banner { padding: 2px 6px; gap: 4px; border-radius: 6px; }
+    .jiang-label { font-size: 9.5px; }
+    .jiang-card-pill { font-size: 10px; padding: 1px 5px; }
+    .jiang-type-badge { display: none; }
+    .wall-pill { font-size: 9.5px; padding: 1px 5px; }
     .top-actions {
       display: flex;
       flex-wrap: nowrap;
-      gap: 4px;
+      gap: 3px;
       overflow-x: auto;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       min-width: 0;
+      padding: 1px 2px;
     }
     .top-actions::-webkit-scrollbar { display: none; }
     .btn-sm {
-      padding: 3px 7px;
-      font-size: 10.5px;
-      border-radius: 6px;
+      padding: 2.5px 6px;
+      font-size: 10px;
+      border-radius: 5px;
       white-space: nowrap;
       flex-shrink: 0;
     }
+    /* iPhone Safari 不支持原生 Fullscreen API，粗指针触屏小高横屏自动隐藏全屏按钮省出空间 */
+    #btnFullscreen { display: none; }
 
-    /* 保持三列横屏牌桌布局，绝不把AI叠到中间上方 */
+    /* 三列横屏牌桌：两侧留足全名宽度，中间完整展示出牌河 */
     .table-stage {
-      grid-template-columns: 126px 1fr 126px;
+      grid-template-columns: 146px 1fr 146px;
       grid-template-rows: 1fr;
       gap: 6px;
       padding: 2px 0;
       min-height: 0;
+      overflow: hidden;
     }
-    .ai-left { grid-column: 1; grid-row: 1; }
-    .ai-right { grid-column: 3; grid-row: 1; }
-    .center-felt { grid-column: 2; grid-row: 1; min-height: 0; padding: 4px 6px; }
+    .ai-left { grid-column: 1; grid-row: 1; min-height: 0; }
+    .ai-right { grid-column: 3; grid-row: 1; min-height: 0; }
+    .center-felt {
+      grid-column: 2;
+      grid-row: 1;
+      min-height: 0;
+      padding: 2px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      overflow: hidden;
+    }
 
-    .ai-panel { padding: 4px 5px; gap: 4px; border-radius: 10px; }
-    .seat-card { padding: 4px 5px; gap: 6px; }
-    .avatar-frame { width: 30px; height: 30px; border-width: 1.5px; }
-    .dealer-badge { width: 14px; height: 14px; font-size: 9px; }
-    .seat-name { font-size: 11px; }
-    .seat-meta, .seat-score, .seat-stat { font-size: 10px; }
-    .meld-list { max-height: 56px; gap: 3px; }
-    .meld-group { font-size: 9.5px; padding: 1px 4px; }
+    .ai-panel {
+      padding: 4px 6px;
+      gap: 3px;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .seat-card {
+      padding: 3px 4px;
+      gap: 6px;
+      align-items: center;
+    }
+    .avatar-frame { width: 26px; height: 26px; border-width: 1.5px; flex-shrink: 0; }
+    .dealer-badge { width: 13px; height: 13px; font-size: 8.5px; }
+    .seat-info { min-width: 0; gap: 1px; }
+    .seat-name-line { gap: 3px; flex-wrap: nowrap; }
+    .seat-tag { font-size: 8.5px; padding: 0 3px; flex-shrink: 0; }
+    .player-name { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .score-badge { font-size: 10px; }
+    .ai-meta-row {
+      font-size: 9.5px;
+      padding: 1.5px 5px;
+      margin-top: 0;
+      gap: 4px;
+    }
+    .mini-back-icon { width: 8px; height: 11px; }
+    .meld-list { max-height: 44px; gap: 2px; overflow-y: auto; }
+    .meld-group { font-size: 9px; padding: 1px 4px; }
 
-    .turn-banner { padding: 2px 10px; font-size: 11px; margin-bottom: 3px; }
-    .discard-pool { gap: 3px; padding: 3px; }
-    .discard-tile { width: 22px; height: 64px; padding: 1px; border-bottom-width: 2px; }
+    .status-banner {
+      padding: 2px 10px;
+      font-size: 10.5px;
+      margin-bottom: 0;
+      border-radius: 999px;
+      flex-shrink: 0;
+      gap: 6px;
+    }
+    .turn-dot { width: 6px; height: 6px; }
+    .rest-seat { display: none; }
+
+    .discard-pool {
+      flex: 1 1 auto;
+      min-height: 0;
+      gap: 3px;
+      padding: 3px 4px;
+      overflow-y: auto;
+      align-content: flex-start;
+    }
+    .discard-tile { width: 22px; height: 62px; padding: 1px; border-bottom-width: 2px; }
     .discard-tile .dt-who-pill { font-size: 7px; padding: 0 2px; }
 
-    .action-bar { min-height: 26px; gap: 5px; margin: 1px 0; }
-    .act-btn { padding: 3px 11px; font-size: 11.5px; border-radius: 8px; }
-    .act-btn.discard-go { font-size: 12px; padding: 4px 14px; }
-    .act-btn.pass { font-size: 11px; padding: 3px 10px; }
-    .action-toast { font-size: 17px; padding: 6px 18px; }
+    .action-bar { min-height: 0; gap: 5px; margin: 0; padding: 1px 0; flex-shrink: 0; }
+    .action-bar:empty { display: none; }
+    .act-btn { padding: 3px 10px; font-size: 11px; border-radius: 7px; }
+    .act-btn.discard-go { font-size: 11.5px; padding: 3.5px 13px; }
+    .act-btn.pass { font-size: 10.5px; padding: 3px 9px; }
+    .action-toast { font-size: 16px; padding: 5px 16px; }
 
-    /* 底部手牌区：单行紧凑不折行，支持顺滑横滑 */
+    /* 底部手牌区：超紧凑单行，绝不遮挡中间牌河 */
     .player-dock {
       padding: 3px 6px 2px;
       gap: 1px;
-      border-radius: 10px;
+      border-radius: 9px;
     }
     .player-info-strip {
       gap: 6px;
@@ -1254,12 +1308,13 @@
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
+      min-height: 20px;
     }
     .player-info-strip::-webkit-scrollbar { display: none; }
-    .player-left-meta { gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
-    .my-avatar-frame { width: 26px; height: 26px; border-width: 1.5px; }
-    .hu-preview-chip, .ting-chip { font-size: 10px; padding: 1px 7px; white-space: nowrap; }
-    .player-melds-row { flex-wrap: nowrap; gap: 4px; }
+    .player-left-meta { gap: 5px; flex-wrap: nowrap; flex-shrink: 0; align-items: center; }
+    .my-avatar-frame { width: 20px; height: 20px; border-width: 1.5px; }
+    .hu-preview-chip, .ting-chip { font-size: 9.5px; padding: 1px 6px; white-space: nowrap; }
+    .player-melds-row { flex-wrap: nowrap; gap: 3px; }
 
     .hand-tray {
       flex-wrap: nowrap;
@@ -1271,23 +1326,23 @@
       scrollbar-width: none;
       column-gap: 2px;
       row-gap: 0;
-      padding: 13px 4px 10px;
+      padding: 11px 3px 9px;
       min-height: 0;
     }
     .hand-tray::-webkit-scrollbar { display: none; }
 
     .card {
-      width: 31px;
-      height: 100px;
+      width: 30px;
+      height: 94px;
       padding: 1.5px;
       border-radius: 4px;
       border-bottom-width: 2.5px;
     }
-    .card:hover { transform: translateY(-4px); }
-    .card.selected { transform: translateY(-10px); }
-    .card.just-drawn { margin-left: 10px; }
-    .card.just-drawn::after { bottom: -11px; font-size: 8.5px; }
-    .card-suit-gap { margin-left: 4px; }
+    .card:hover { transform: translateY(-3px); }
+    .card.selected { transform: translateY(-9px); }
+    .card.just-drawn { margin-left: 9px; }
+    .card.just-drawn::after { bottom: -10px; font-size: 8px; }
+    .card-suit-gap { margin-left: 3px; }
     .card-hint-tag { font-size: 7.5px; padding: 0 2px; bottom: 1px; }
     .card-badge-jiang, .card-badge-wen { font-size: 7.5px; padding: 0 2px; top: 1px; }
 
@@ -1295,20 +1350,24 @@
       width: min(92vw, 620px);
       max-height: 90dvh;
       overflow-y: auto;
-      padding: 12px 14px;
+      padding: 10px 12px;
     }
-    .modal-title { font-size: 17px; }
-    .settle-row { padding: 8px 10px; }
+    .modal-title { font-size: 16px; }
+    .settle-row { padding: 7px 9px; }
   }
 
-  /* Responsive: Ultra-Short Landscape (如 iPhone SE 横屏带浏览器地址栏，可视高度 <= 360px) */
-  @media (max-height: 365px) and (orientation: landscape) {
-    .table-stage { grid-template-columns: 112px 1fr 112px; }
-    .brand-title { display: none; }
-    .card { width: 28px; height: 88px; }
-    .hand-tray { padding: 11px 3px 9px; }
+  /* Responsive: Ultra-Short Landscape (iPhone Safari 展开地址栏+标签栏，可视高度 <= 355px) */
+  @media (max-height: 355px) and (orientation: landscape) {
+    .table-stage { grid-template-columns: 138px 1fr 138px; gap: 4px; }
+    .card { width: 27px; height: 80px; }
+    .hand-tray { padding: 9px 2px 8px; column-gap: 1.5px; }
     .card.selected { transform: translateY(-8px); }
-    .discard-tile { width: 20px; height: 56px; }
+    .discard-tile { width: 20px; height: 54px; }
+    .ai-panel { padding: 3px 5px; }
+    .avatar-frame { width: 22px; height: 22px; }
+    .player-name { font-size: 10px; }
+    .status-banner { padding: 1px 8px; font-size: 9.5px; }
+    .my-avatar-frame { width: 18px; height: 18px; }
   }
 </style>
 </head>
