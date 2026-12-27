@@ -1369,6 +1369,116 @@
     .status-banner { padding: 1px 8px; font-size: 9.5px; }
     .my-avatar-frame { width: 18px; height: 18px; }
   }
+
+  /* Responsive: Desktop / Tablet Browser 适老化放大优化 (大屏自动放大牌面与字号) */
+  @media (min-width: 1024px) and (min-height: 620px) {
+    #app { padding: 18px 26px 14px; }
+    .brand-title { font-size: 19px; }
+    .round-pill { font-size: 13px; padding: 3px 10px; }
+    .jiang-label { font-size: 13.5px; }
+    .jiang-card-pill { font-size: 14.5px; padding: 3px 10px; }
+    .jiang-type-badge, .wall-pill { font-size: 13px; padding: 3px 10px; }
+    .btn-sm { font-size: 13.5px; padding: 6px 12px; }
+
+    .table-stage {
+      grid-template-columns: 224px 1fr 224px;
+      gap: 14px;
+    }
+    .avatar-frame { width: 52px; height: 52px; }
+    .seat-tag { font-size: 12px; padding: 1.5px 7px; }
+    .player-name { font-size: 16px; }
+    .score-badge { font-size: 15px; }
+    .ai-meta-row { font-size: 13.5px; padding: 4px 8px; }
+    .meld-group { font-size: 13px; padding: 3px 8px; }
+
+    .status-banner { font-size: 15.5px; padding: 6px 18px; }
+    .rest-seat { font-size: 13.5px; }
+
+    .discard-pool { gap: 6px; padding: 8px; }
+    .discard-tile {
+      width: clamp(36px, 2.7vw, 44px);
+      height: clamp(108px, 8.1vw, 132px);
+      padding: 2px;
+    }
+    .discard-tile .dt-who-pill { font-size: 10px; padding: 1px 4px; }
+
+    .act-btn { font-size: 16.5px; padding: 9px 24px; }
+    .act-btn.discard-go { font-size: 17px; padding: 9px 24px; }
+    .act-btn.pass { font-size: 15px; padding: 9px 20px; }
+
+    .my-avatar-frame { width: 48px; height: 48px; }
+    .hu-preview-chip { font-size: 14px; padding: 4px 12px; }
+    .ting-chip { font-size: 14.5px; padding: 4px 13px; }
+
+    .hand-tray {
+      column-gap: 4px;
+      row-gap: 18px;
+      padding: 24px 4px 16px;
+    }
+    .card {
+      width: clamp(46px, 3.65vw, 56px);
+      height: clamp(158px, min(12.6vw, 23vh), 196px);
+      padding: 2.5px;
+    }
+    .card-hint-tag {
+      font-size: 11.5px;
+      padding: 1.5px 5px;
+      bottom: 3px;
+      background: rgba(18, 12, 8, 0.88);
+    }
+    .card-badge-jiang, .card-badge-wen {
+      font-size: 11px;
+      padding: 1px 4px;
+    }
+
+    .modal-title { font-size: 24px; }
+    .settle-hu-nums { font-size: 15px; }
+    .delta-pos, .delta-neg { font-size: 18px; }
+    .settle-detail { font-size: 14.5px; }
+    .settle-mini { font-size: 13.5px; padding: 3px 7px; }
+    .rules-list { font-size: 15.5px; }
+    .rules-mini-table { font-size: 14px; }
+  }
+
+  /* 手动一键「大字模式」（适合长辈在电脑/平板上进一步放大牌面与字号） */
+  body.elder-mode .brand-title { font-size: 21px; }
+  body.elder-mode .btn-sm { font-size: 15px; padding: 7px 13px; }
+  body.elder-mode .jiang-card-pill,
+  body.elder-mode .jiang-type-badge,
+  body.elder-mode .wall-pill { font-size: 15px; }
+  body.elder-mode .player-name { font-size: 18px; }
+  body.elder-mode .score-badge { font-size: 17px; }
+  body.elder-mode .ai-meta-row,
+  body.elder-mode .meld-group { font-size: 15px; }
+  body.elder-mode .status-banner { font-size: 17.5px; padding: 7px 20px; }
+  body.elder-mode .hu-preview-chip,
+  body.elder-mode .ting-chip { font-size: 16px; padding: 5px 14px; }
+  body.elder-mode .act-btn { font-size: 19px; padding: 11px 28px; }
+  body.elder-mode .card {
+    width: clamp(54px, 4.3vw, 66px);
+    height: clamp(184px, min(14.8vw, 27vh), 226px);
+    padding: 3px;
+  }
+  body.elder-mode .card-hint-tag {
+    font-size: 13.5px;
+    padding: 2px 6px;
+    font-weight: 800;
+  }
+  body.elder-mode .card-badge-jiang,
+  body.elder-mode .card-badge-wen { font-size: 12.5px; padding: 1.5px 5px; }
+  body.elder-mode .discard-tile {
+    width: clamp(42px, 3.2vw, 50px);
+    height: clamp(126px, 9.6vw, 150px);
+  }
+  body.elder-mode .discard-tile .dt-who-pill { font-size: 11.5px; padding: 1px 5px; }
+  body.elder-mode .rules-list { font-size: 17px; }
+  body.elder-mode .settle-detail { font-size: 16px; }
+
+  /* 手机超矮横屏隐藏大字模式按钮，避免挤占顶栏 */
+  @media (max-height: 460px) and (orientation: landscape) {
+    #btnElderMode { display: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -1393,6 +1503,7 @@
       <button class="btn-sm adv-on" id="btnDifficulty" title="切换人机AI难度（标准 / 进阶）">AI：进阶</button>
       <button class="btn-sm" id="btnSort" title="切换手牌排序方式">按花色理牌</button>
       <button class="btn-sm adv-on" id="btnCardHints" title="开关底部小字认牌提示（关掉后为纯粹实体牌面）">认牌：开</button>
+      <button class="btn-sm" id="btnElderMode" title="一键切换超大牌面与超大字号，方便长辈游玩">大字：关</button>
       <button class="btn-sm" id="btnSound" title="开关合成木牌音效">音效：开</button>
       <button class="btn-sm" id="btnFullscreen" title="一键切换全屏模式">全屏</button>
       <button class="btn-sm" id="btnRules">规则速查</button>
@@ -1500,6 +1611,7 @@
     </div>
     <div class="settle-grid" id="settleBody"></div>
     <div class="modal-footer">
+      <button class="btn-sm" id="btnResetProgress" title="清空所有局数与积分，重新从第 1 局开始">重置战绩</button>
       <button class="btn-sm" id="btnCloseSettle">查看牌桌</button>
       <button class="btn-sm primary" id="btnNextRound">下一局（轮庄）</button>
     </div>
@@ -1511,7 +1623,10 @@
   <div class="modal-box">
     <div class="modal-header">
       <h2 class="modal-title">南通长牌（双将笃子胡）规则速查</h2>
-      <button class="btn-sm" id="btnCloseRules">关闭</button>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="btn-sm" id="btnResetProgressRules" title="清空所有局数与积分，重新从第 1 局开始">重置战绩</button>
+        <button class="btn-sm" id="btnCloseRules">关闭</button>
+      </div>
     </div>
     <ul class="rules-list">
       <li><strong>牌组与发牌</strong>：120 张牌（万、条、饼 1–9 各 4 张 + 红花、白花、千字各 4 张）。庄家 23 张，另两家各 22 张，翻出 2 张将牌，余 51 张为牌墙。</li>
@@ -1809,6 +1924,141 @@
       fn();
     }, ms);
     state.timers.push(id);
+  }
+
+
+  /* =========================================================
+   * 3.5 LOCALSTORAGE AUTO-SAVE & RESTORE (刷新不丢局数与进度)
+   * ========================================================= */
+  const SAVE_KEY = 'nantong_changpai_save_v1';
+
+  function saveGameState() {
+    try {
+      const payload = {
+        v: 1,
+        round: state.round,
+        dealer: state.dealer,
+        scores: state.scores,
+        wall: state.wall,
+        jiangCards: state.jiangCards,
+        jiangMode: state.jiangMode,
+        hands: state.hands,
+        melds: state.melds,
+        discards: state.discards,
+        turn: state.turn,
+        phase: state.phase,
+        selectedIdx: state.selectedIdx,
+        lastDrawnCode: state.lastDrawnCode,
+        drawnIndex: state.drawnIndex,
+        sortMode: state.sortMode,
+        aiDifficulty: state.aiDifficulty,
+        pendingDiscard: state.pendingDiscard,
+        lastActionKong: state.lastActionKong,
+        prefs: {
+          soundEnabled: typeof soundEnabled !== 'undefined' ? soundEnabled : true,
+          hideCardHints: document.body.classList.contains('hide-card-hints'),
+          elderMode: document.body.classList.contains('elder-mode')
+        }
+      };
+      localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+    } catch (e) {
+      // 无痕模式或受限iframe下静默跳过
+    }
+  }
+
+  function clearSavedState() {
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+  }
+
+  function restoreGameState() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return false;
+      const data = JSON.parse(raw);
+      if (!data || data.v !== 1 || !Array.isArray(data.hands) || data.hands.length !== 3) return false;
+      if (!Array.isArray(data.jiangCards) || data.jiangCards.length !== 2) return false;
+
+      clearTimers();
+      state.round = Number.isInteger(data.round) && data.round >= 1 ? data.round : 1;
+      state.dealer = [0, 1, 2].includes(data.dealer) ? data.dealer : 0;
+      state.scores = Array.isArray(data.scores) && data.scores.length === 3 ? data.scores : [0, 0, 0];
+      state.wall = Array.isArray(data.wall) ? data.wall : [];
+      state.jiangCards = data.jiangCards;
+      state.jiangMode = data.jiangMode || 'normal';
+      state.hands = data.hands;
+      state.melds = Array.isArray(data.melds) && data.melds.length === 3 ? data.melds : [[], [], []];
+      state.discards = Array.isArray(data.discards) ? data.discards : [];
+      state.turn = [0, 1, 2].includes(data.turn) ? data.turn : 0;
+      state.phase = data.phase || 'player_discard';
+      state.selectedIdx = typeof data.selectedIdx === 'number' ? data.selectedIdx : -1;
+      state.lastDrawnCode = data.lastDrawnCode || null;
+      state.drawnIndex = typeof data.drawnIndex === 'number' ? data.drawnIndex : -1;
+      state.animateDrawOnce = false;
+      state.sortMode = data.sortMode === 'rank' ? 'rank' : 'suit';
+      state.aiDifficulty = data.aiDifficulty === 'standard' ? 'standard' : 'advanced';
+      state.pendingDiscard = data.pendingDiscard || null;
+      state.lastActionKong = !!data.lastActionKong;
+
+      // Sync topbar toggle buttons with restored preferences
+      const diffBtn = document.getElementById('btnDifficulty');
+      if (diffBtn) {
+        diffBtn.textContent = state.aiDifficulty === 'advanced' ? 'AI：进阶' : 'AI：标准';
+        diffBtn.classList.toggle('adv-on', state.aiDifficulty === 'advanced');
+      }
+      const sortBtn = document.getElementById('btnSort');
+      if (sortBtn) {
+        sortBtn.textContent = state.sortMode === 'suit' ? '按花色理牌' : '按点数理牌';
+      }
+      if (data.prefs) {
+        if (typeof data.prefs.soundEnabled === 'boolean' && typeof soundEnabled !== 'undefined') {
+          soundEnabled = data.prefs.soundEnabled;
+          const sBtn = document.getElementById('btnSound');
+          if (sBtn) sBtn.textContent = soundEnabled ? '音效：开' : '音效：关';
+        }
+        const hideHints = !!data.prefs.hideCardHints;
+        document.body.classList.toggle('hide-card-hints', hideHints);
+        const hBtn = document.getElementById('btnCardHints');
+        if (hBtn) {
+          hBtn.textContent = hideHints ? '认牌：关' : '认牌：开';
+          hBtn.classList.toggle('adv-on', !hideHints);
+        }
+        const elderOn = !!data.prefs.elderMode;
+        document.body.classList.toggle('elder-mode', elderOn);
+        const eBtn = document.getElementById('btnElderMode');
+        if (eBtn) {
+          eBtn.textContent = elderOn ? '大字：开' : '大字：关';
+          eBtn.classList.toggle('adv-on', elderOn);
+        }
+      }
+
+      renderAll();
+      showToast(`已恢复第 ${state.round} 局进度`);
+
+      // If refreshed mid-AI turn, seamlessly resume AI without freezing
+      if (state.phase === 'ai_turn' && state.turn !== 0) {
+        const aiHandLen = state.hands[state.turn].length;
+        if (aiHandLen % 3 === 2) {
+          schedule(() => aiPlayTurn(state.turn, false, null), 500);
+        } else {
+          schedule(() => advanceTurnTo(state.turn), 500);
+        }
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function resetAllProgress() {
+    clearTimers();
+    clearSavedState();
+    closeModal('settleModal');
+    closeModal('rulesModal');
+    state.round = 1;
+    state.dealer = 0;
+    state.scores = [0, 0, 0];
+    startRound(0);
+    showToast('已重置战绩，重新从第 1 局开始');
   }
 
   /* =========================================================
@@ -2858,6 +3108,7 @@
 
     renderPlayerHand();
     renderActionBar();
+    saveGameState();
   }
 
   function renderPlayerHand() {
@@ -3033,6 +3284,17 @@
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+  document.getElementById('btnElderMode').addEventListener('click', () => {
+    ensureAudio();
+    const on = document.body.classList.toggle('elder-mode');
+    const btn = document.getElementById('btnElderMode');
+    btn.textContent = on ? '大字：开' : '大字：关';
+    btn.classList.toggle('adv-on', on);
+    sfxCardTap();
+    showToast(on ? '已开启大字模式（超大牌面与字号）' : '已切换标准大屏字号');
+    saveGameState();
+  });
+
   document.getElementById('btnCardHints').addEventListener('click', () => {
     ensureAudio();
     const hidden = document.body.classList.toggle('hide-card-hints');
@@ -3040,6 +3302,7 @@
     btn.textContent = hidden ? '认牌：关' : '认牌：开';
     btn.classList.toggle('adv-on', !hidden);
     sfxCardTap();
+    saveGameState();
   });
 
   document.getElementById('btnDifficulty').addEventListener('click', () => {
@@ -3069,6 +3332,7 @@
   document.getElementById('btnSound').addEventListener('click', () => {
     soundEnabled = !soundEnabled;
     document.getElementById('btnSound').textContent = soundEnabled ? '音效：开' : '音效：关';
+    saveGameState();
     if (soundEnabled) sfxCardTap();
   });
 
@@ -3141,8 +3405,13 @@
     }
   });
 
+  document.getElementById('btnResetProgress').addEventListener('click', resetAllProgress);
+  document.getElementById('btnResetProgressRules').addEventListener('click', resetAllProgress);
+
   window.addEventListener('load', () => {
-    startRound(0);
+    if (!restoreGameState()) {
+      startRound(0);
+    }
   });
 })();
 </script>
